@@ -11,3 +11,52 @@ wheels/
 
 # VS Code workspace files
 *.code-workspace
+
+# Environment variables
+.env
+.env.*
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+
+# Logs
+*.log
+logs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Type checker / linters caches
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Python packaging extras
+*.egg
+*.egg-info/
+pip-wheel-metadata/
+wheels/
+__pypackages__/
+
+# Tox
+.tox/
+
+# Caches
+.cache/
