@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from .schemas import EventListSchema, EventSchema
+from .schemas import EventListSchema, EventSchema, EventCreateSchema, EventUpdateSchema
 router = APIRouter()
 
 # GET DATA HERE
@@ -19,10 +19,9 @@ def read_events() -> EventListSchema:
 # Create View
 # POST /api/events/
 @router.post("/")
-def create_events(data:dict = {}):
-    print(type(data))
-    print(data)
-    return data
+def create_events(payload:EventCreateSchema) -> EventSchema:
+    print(payload.page)
+    return {"id": 123}
 
 
 @router.get("/{event_id}")
@@ -36,15 +35,16 @@ def get_event(event_id:int) -> EventSchema:
 
 # Update this data
 # PUT /api/events/12
-@router.put("/")
-def update_event(event_id:int, payload:dict={}) -> EventSchema:
+@router.put("/{event_id}")
+def update_event(event_id:int, payload:EventUpdateSchema) -> EventSchema:
+    print(payload.description)
     # a single row
     return {"id": event_id}
 
 
 # Delete this data
 # DELETE /api/events/12
-@router.put("/{event_id}")
+@router.delete("/{event_id}")
 def delete_event(event_id:int) -> EventSchema:
     # a single row
     return {"id": event_id}
