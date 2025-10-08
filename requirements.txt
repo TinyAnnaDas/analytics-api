@@ -7,3 +7,5 @@ sqlalchemy
 timescaledb
 requests
 ipykernel
+python-decouple # python-dotenv can also be used
+

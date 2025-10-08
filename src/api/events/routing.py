@@ -1,5 +1,11 @@
 from fastapi import APIRouter
-from .schemas import EventListSchema, EventSchema, EventCreateSchema, EventUpdateSchema
+from api.db.config import DATABASE_URL
+from .schemas import (
+    EventListSchema,
+    EventSchema,
+    EventCreateSchema,
+    EventUpdateSchema
+)
 router = APIRouter()
 
 # GET DATA HERE
@@ -7,6 +13,9 @@ router = APIRouter()
 # GET /api/events/
 @router.get("/")
 def read_events() -> EventListSchema:
+    # import os
+    # db_url = os.environ.get("DATABASE_URL")
+    print(DATABASE_URL)
     # A bunch of items in a table
     return {
         "results": [
