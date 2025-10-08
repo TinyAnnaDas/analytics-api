@@ -20,8 +20,8 @@ def read_events() -> EventListSchema:
 # POST /api/events/
 @router.post("/")
 def create_events(payload:EventCreateSchema) -> EventSchema:
-    print(payload.page)
-    return {"id": 123}
+    data = payload.model_dump() # payload -> dictionary -> pydantic
+    return {"id": 123, **data}
 
 
 @router.get("/{event_id}")
@@ -37,9 +37,9 @@ def get_event(event_id:int) -> EventSchema:
 # PUT /api/events/12
 @router.put("/{event_id}")
 def update_event(event_id:int, payload:EventUpdateSchema) -> EventSchema:
-    print(payload.description)
+    data = payload.model_dump() # p
     # a single row
-    return {"id": event_id}
+    return {"id": event_id, **data}
 
 
 # Delete this data
