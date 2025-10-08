@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 from api.db.config import DATABASE_URL
-from .schemas import (
+from .models import (
     EventListSchema,
     EventSchema,
     EventCreateSchema,
