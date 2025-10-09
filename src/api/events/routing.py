@@ -49,16 +49,37 @@ def get_event(event_id:int, session: Session = Depends(get_session)):
 
 # Update this data
 # PUT /api/events/12
-@router.put("/{event_id}")
-def update_event(event_id:int, payload:EventUpdateSchema) -> EventModel:
-    data = payload.model_dump() # p
-    # a single row
-    return {"id": event_id, **data}
+@router.put("/{event_id}", response_model=EventModel)
+def update_event(event_id:int,
+                 payload: EventUpdateSchema,
+                 session: Session = Depends(get_session)):
+
+    query = select(EventModel).where(EventModel.id == event_id)
+    obj = session.exec(query).first()
+    if not obj:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    data = payload.model_dump()
+    for k,v in data.items():
+        setattr(obj,k,v)
+
+    session.add(obj)
+    session.commit()
+    session.refresh(obj)
+    return obj
 
 
 # Delete this data
 # DELETE /api/events/12
-@router.delete("/{event_id}")
-def delete_event(event_id:int) -> EventModel:
-    # a single row
-    return {"id": event_id}
+@router.delete("/{event_id}", response_model=EventModel)
+def delete_event(event_id:int,  session: Session = Depends(get_session)):
+    query = select(EventModel).where(EventModel.id == event_id)
+    obj = session.exec(query).first()
+    if not obj:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    deleted_obj = obj
+
+    session.delete(obj)
+    session.commit()
+    return deleted_obj
