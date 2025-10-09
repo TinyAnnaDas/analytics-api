@@ -1,5 +1,6 @@
+from sched import Event
 from fastapi import APIRouter, Depends
-from sqlmodel import Session
+from sqlmodel import Session, select
 from api.db.session import get_session
 from api.db.config import DATABASE_URL
 from .models import (
@@ -13,17 +14,15 @@ router = APIRouter()
 # GET DATA HERE
 # List View
 # GET /api/events/
-@router.get("/")
-def read_events() -> EventListSchema:
-    # import os
-    # db_url = os.environ.get("DATABASE_URL")
-    print(DATABASE_URL)
+@router.get("/", response_model=EventListSchema)
+def read_events(session: Session = Depends(get_session)):
+    query = select(EventModel).order_by(EventModel.id.asc()).limit(5)
+    results = session.exec(query).all()
+    # print(DATABASE_URL)
     # A bunch of items in a table
     return {
-        "results": [
-            {"id": 1}, {"id":2}, {"id":3}
-            ],
-        "count": 3
+        "results": results,
+        "count": len(results)
     }
 
 # SEND DATA HERE
