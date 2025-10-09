@@ -1,4 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlmodel import Session
+from api.db.session import get_session
 from api.db.config import DATABASE_URL
 from .models import (
     EventListSchema,
@@ -27,10 +29,15 @@ def read_events() -> EventListSchema:
 # SEND DATA HERE
 # Create View
 # POST /api/events/
-@router.post("/")
-def create_events(payload:EventCreateSchema) -> EventModel:
+@router.post("/", response_model=EventModel)
+def create_events(payload:EventCreateSchema,
+                  session: Session = Depends(get_session)):
     data = payload.model_dump() # payload -> dictionary -> pydantic
-    return {"id": 123, **data}
+    obj = EventModel.model_validate(data)
+    session.add(obj)
+    session.commit()
+    session.refresh(obj)
+    return obj
 
 
 @router.get("/{event_id}")

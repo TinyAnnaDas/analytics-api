@@ -4,18 +4,16 @@ from fastapi import FastAPI
 from api.db.session import init_db
 from api.events import router as event_router
 
-app = FastAPI()
-app.include_router(event_router, prefix ="/api/events")
 
-
-# @app.on_event("startup") old method
-# def on_startup():
-#     print("init method for db")
-
+# Use lifespan to initialize the database on startup
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
     yield
+
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(event_router, prefix ="/api/events")
 
 
 
